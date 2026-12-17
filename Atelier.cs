@@ -16,14 +16,14 @@ namespace ChallengeSemaineC_
         }
 
 
-        public int Id
+        public int RecupererId()
         {
-            get { return id; }
+            return id;
         }
 
-        public string Nom
+        public string RecupererNom()
         {
-            get { return nom; }
+            return nom;
         }
     }
 }

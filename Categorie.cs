@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -7,12 +8,32 @@ namespace ChallengeSemaineC_
     public class Categorie
     {
         private int id;
-        private string nom;
+        private string libelle;
 
-        public Categorie(int id, string nom)
+        public Categorie(int id, string libelle)
         {
             this.id = id;
-            this.nom = nom;
+            this.libelle = libelle;
+        }
+        public Categorie(int id)
+        {
+            using (MySqlConnection cnx = ConnexionSql.Creer())
+            {
+                cnx.Open();
+
+                string sql = "SELECT id, libelle FROM categorie ORDER BY libelle";
+
+                using (MySqlCommand cmd = new MySqlCommand(sql, cnx))
+                using (MySqlDataReader reader = cmd.ExecuteReader())
+                {
+                    // Read() passe à la ligne suivante, et renvoie false quand il n'y en a plus.
+                    while (reader.Read())
+                    {
+                        Categorie c = new Categorie(reader.GetInt32("id"), reader.GetString("libelle"));
+                        categories.Add(c);
+                    }
+                }
+            }
         }
 
         public int RecupererId()
@@ -20,9 +41,9 @@ namespace ChallengeSemaineC_
             return id;
         }
 
-        public string RecupererNom()
+        public string RecupererLibelle()
         {
-            return nom;
+            return libelle;
         }
     }
 }

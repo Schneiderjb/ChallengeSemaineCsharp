@@ -18,6 +18,10 @@
         private Button btnAfficherJouets;
         private Button btnAfficherFabrications;
         private Button btnAvancerStatut;
+        private Button btnAfficherDemandesValidees;
+        private Button btnMettreEnFabrication;
+        private Label lblLutin;
+        private ComboBox cmbLutin;
         private DataGridView grilleJouets;
 
         /// <summary>
@@ -54,6 +58,10 @@
             btnAfficherJouets = new Button();
             btnAfficherFabrications = new Button();
             btnAvancerStatut = new Button();
+            btnAfficherDemandesValidees = new Button();
+            btnMettreEnFabrication = new Button();
+            lblLutin = new Label();
+            cmbLutin = new ComboBox();
             grilleJouets = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)grilleJouets).BeginInit();
             SuspendLayout();
@@ -168,16 +176,55 @@
             btnAvancerStatut.UseVisualStyleBackColor = true;
             btnAvancerStatut.Visible = false;
             // 
+            // btnAfficherDemandesValidees
+            // 
+            btnAfficherDemandesValidees.Location = new Point(610, 75);
+            btnAfficherDemandesValidees.Name = "btnAfficherDemandesValidees";
+            btnAfficherDemandesValidees.Size = new Size(160, 35);
+            btnAfficherDemandesValidees.TabIndex = 12;
+            btnAfficherDemandesValidees.Text = "Demandes validées";
+            btnAfficherDemandesValidees.UseVisualStyleBackColor = true;
+            btnAfficherDemandesValidees.Visible = false;
+            // 
+            // lblLutin
+            // 
+            lblLutin.AutoSize = true;
+            lblLutin.Location = new Point(30, 125);
+            lblLutin.Name = "lblLutin";
+            lblLutin.Size = new Size(38, 15);
+            lblLutin.TabIndex = 13;
+            lblLutin.Text = "Lutin :";
+            lblLutin.Visible = false;
+            // 
+            // cmbLutin
+            // 
+            cmbLutin.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbLutin.Location = new Point(80, 122);
+            cmbLutin.Name = "cmbLutin";
+            cmbLutin.Size = new Size(180, 23);
+            cmbLutin.TabIndex = 14;
+            cmbLutin.Visible = false;
+            // 
+            // btnMettreEnFabrication
+            // 
+            btnMettreEnFabrication.Location = new Point(270, 117);
+            btnMettreEnFabrication.Name = "btnMettreEnFabrication";
+            btnMettreEnFabrication.Size = new Size(180, 35);
+            btnMettreEnFabrication.TabIndex = 15;
+            btnMettreEnFabrication.Text = "Mettre en fabrication";
+            btnMettreEnFabrication.UseVisualStyleBackColor = true;
+            btnMettreEnFabrication.Visible = false;
+            // 
             // grilleJouets
             // 
             grilleJouets.AllowUserToAddRows = false;
             grilleJouets.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grilleJouets.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            grilleJouets.Location = new Point(30, 125);
+            grilleJouets.Location = new Point(30, 165);
             grilleJouets.Name = "grilleJouets";
             grilleJouets.ReadOnly = true;
             grilleJouets.RowHeadersWidth = 51;
-            grilleJouets.Size = new Size(740, 285);
+            grilleJouets.Size = new Size(740, 245);
             grilleJouets.TabIndex = 12;
             grilleJouets.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             grilleJouets.MultiSelect = false;
@@ -189,6 +236,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(grilleJouets);
+            Controls.Add(btnMettreEnFabrication);
+            Controls.Add(cmbLutin);
+            Controls.Add(lblLutin);
+            Controls.Add(btnAfficherDemandesValidees);
             Controls.Add(btnAvancerStatut);
             Controls.Add(btnAfficherFabrications);
             Controls.Add(btnAfficherJouets);

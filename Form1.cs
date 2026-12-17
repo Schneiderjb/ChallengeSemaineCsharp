@@ -39,6 +39,12 @@ namespace ChallengeSemaineC_
                         DataTable tableJouets = new DataTable();
                         tableJouets.Load(lecteur);
                         grilleJouets.DataSource = tableJouets;
+                        grilleJouets.Columns["jouet_id"].HeaderText = "ID";
+                        grilleJouets.Columns["jouet_nom"].HeaderText = "Nom";
+                        grilleJouets.Columns["jouet_description"].HeaderText = "Description";
+                        grilleJouets.Columns["jouet_image"].HeaderText = "Image";
+                        grilleJouets.Columns["categorie_id"].HeaderText = "ID catégorie";
+                        grilleJouets.Columns["tranche_id"].HeaderText = "ID tranche d'âge";
                         lblStatutConnexion.Text = tableJouets.Rows.Count + " jouet(s) affiché(s).";
                     }
                 }

@@ -17,28 +17,7 @@ namespace ChallengeSemaineC_
             this.nom = nom;
             this.categorie = categorie;
         }
-        public Atelier(int id)
-        {
-            using (MySqlConnection cnx = ConnexionSql.Creer())
-            {
-                cnx.Open();
-
-                string sql = "SELECT id, nom FROM atelier ORDER BY nom";
-
-                using (MySqlCommand cmd = new MySqlCommand(sql, cnx))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
-                {
-                    // Read() passe à la ligne suivante, et renvoie false quand il n'y en a plus.
-                    while (reader.Read())
-                    {
-                        Atelier a = new Atelier(reader.GetInt32("id"), reader.GetString("nom"));
-                        ateliers.Add(a);
-                    }
-                }
-            }
-        }
-
-
+        
         public int RecupererId()
         {
             return id;

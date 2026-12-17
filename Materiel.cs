@@ -20,27 +20,7 @@ namespace ChallengeSemaineC_
             this.unite = unite;
             this.stock = stock;
             this.seuil_min = seuil_min;
-        }
-        public Materiel(int id)
-        {
-            using (MySqlConnection cnx = ConnexionSql.Creer())
-            {
-                cnx.Open();
-
-                string sql = "SELECT id, nom, unite, stock, seuil_min FROM materiau ORDER BY nom";
-
-                using (MySqlCommand cmd = new MySqlCommand(sql, cnx))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
-                {
-                    // Read() passe à la ligne suivante, et renvoie false quand il n'y en a plus.
-                    while (reader.Read())
-                    {
-                        Materiel m = new Materiel(reader.GetInt32("id"), reader.GetString("nom"), reader.GetString("unite"), reader.GetInt32("stock"), reader.GetInt32("seuil_min"));
-                        materiel.Add(m);
-                    }
-                }
-            }
-        }
+        }        
 
         public int RecupererId()
         {

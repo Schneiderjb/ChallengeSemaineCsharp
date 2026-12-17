@@ -27,27 +27,7 @@ namespace ChallengeSemaineC_
             this.ageMax = ageMax;
             this.categorie = categorie;
             this.trancheAge = trancheAge;
-        }
-        public Jouet(int id)
-        {
-            using (MySqlConnection cnx = ConnexionSql.Creer())
-            {
-                cnx.Open();
-
-                string sql = "SELECT id, nom, description, image, ageMin, ageMax, categorie, trancheAge FROM jouet ORDER BY nom";
-
-                using (MySqlCommand cmd = new MySqlCommand(sql, cnx))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
-                {
-                    // Read() passe à la ligne suivante, et renvoie false quand il n'y en a plus.
-                    while (reader.Read())
-                    {
-                        Jouet j = new Jouet(reader.GetInt32("id"), reader.GetString("nom"), reader.GetString("description"), reader.GetString("image"), reader.GetInt32("ageMin"), reader.GetInt32("ageMax"), reader.GetCategorie("categorie"), reader.GetTrancheAge("trancheAge"));
-                        jouets.Add(j);
-                    }
-                }
-            }
-        }
+        }        
 
         public int RecupererId()
         {

@@ -8,12 +8,12 @@ namespace ChallengeSemaineC_
     public class Lettre
     {
         private int id;
-        private year annee;
+        private int annee;
         private string message;
         private DateTime date_envoi;
         private Enfant enfant;
 
-        public Lettre(int id, year annee, string message, DateTime date_envoi, Enfant enfant)
+        public Lettre(int id, int annee, string message, DateTime date_envoi, Enfant enfant)
         {
             this.id = id;
             this.annee = annee;
@@ -27,7 +27,7 @@ namespace ChallengeSemaineC_
             return id;
         }
 
-        public year RecupererAnnee()
+        public int RecupererAnnee()
         {
             return annee;
         }

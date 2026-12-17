@@ -31,12 +31,13 @@ namespace ChallengeSemaineC_
                 using (MySqlConnection connexion = ConnexionSql.Creer())
                 {
                     connexion.Open();
-                    string requete = "SELECT * FROM jouet ORDER BY jouet_nom";
+                    string requete = "SELECT jouet_id, jouet_nom, jouet_description, jouet_image, categorie_id, tranche_id FROM jouet ORDER BY jouet_nom";
 
-                    using (MySqlDataAdapter adaptateur = new MySqlDataAdapter(requete, connexion))
+                    using (MySqlCommand commande = new MySqlCommand(requete, connexion))
+                    using (MySqlDataReader lecteur = commande.ExecuteReader())
                     {
                         DataTable tableJouets = new DataTable();
-                        adaptateur.Fill(tableJouets);
+                        tableJouets.Load(lecteur);
                         grilleJouets.DataSource = tableJouets;
                         lblStatutConnexion.Text = tableJouets.Rows.Count + " jouet(s) affiché(s).";
                     }

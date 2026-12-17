@@ -11,7 +11,7 @@ namespace ChallengeSemaineC_
         private string prenom;
         private string nom;
         private DateTime date_naissance;
-        private bool est_sage = true;
+        private bool est_sage;
         private Parent parent;
 
         public Enfant(int id, string prenom, string nom, DateTime date_naissance, bool est_sage, Parent parent)

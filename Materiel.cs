@@ -44,9 +44,27 @@ namespace ChallengeSemaineC_
             return seuil_min;
         }
 
+
         public bool EstSousSeuil()
         {
             return stock < seuil_min;
+        }
+
+        public void AjouterStock(int quantite)
+        {
+            stock += quantite;
+        }
+
+        public void RetirerStock(int quantite)
+        {
+            if (quantite <= stock)
+            {
+                stock -= quantite;
+            }
+            else
+            {
+                throw new InvalidOperationException("Quantité à retirer supérieure au stock disponible.");
+            }
         }
     }
 }

@@ -4,7 +4,7 @@ namespace ChallengeSemaineC_
 {
     public static class ConnexionSql
     {
-        private const string ChaineConnexion = "Server=localhost;Port=3306;Database=;Uid=root;Pwd=;";
+        private const string ChaineConnexion = "Server=localhost;Port=3306;Database=challenge_noel;Uid=root;Pwd=;";
 
         public static MySqlConnection Creer()
         {

@@ -13,12 +13,12 @@ namespace ChallengeSemaineC_
         private string unite;
         private int seuil_min;
 
-        public Materiel(int id, string nom, string unite, int stock, int seuil_min)
+        public Materiel(int id, string nom, int stock, string unite, int seuil_min)
         {
             this.id = id;
             this.nom = nom;
-            this.unite = unite;
             this.stock = stock;
+            this.unite = unite;
             this.seuil_min = seuil_min;
         }        
 
@@ -31,14 +31,14 @@ namespace ChallengeSemaineC_
         {
             return nom;
         }
-        public string RecupererUnite()
-        {
-            return unite;
-        }
         public int RecupererQuantiteStock()
         {
             return stock;
         }
+        public string RecupererUnite()
+        {
+            return unite;
+        }        
         public int RecupererSeuilMinimal()
         {
             return seuil_min;
@@ -47,14 +47,6 @@ namespace ChallengeSemaineC_
         public bool EstSousSeuil()
         {
             return stock < seuil_min;
-        }
-        public void RetirerQuantite(int quantite)
-        {
-            stock -= quantite;
-        }
-        public void Reapprovisionner(int quantite)
-        {
-            stock += quantite;
         }
     }
 }

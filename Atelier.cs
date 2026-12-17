@@ -27,5 +27,10 @@ namespace ChallengeSemaineC_
         {
             return nom;
         }
+
+        public Categorie RecupererCategorie()
+        {
+            return categorie;
+        }
     }
 }

@@ -36,7 +36,7 @@ namespace ChallengeSemaineC_
                     while (reader.Read())
                     {
                         Materiel m = new Materiel(reader.GetInt32("id"), reader.GetString("nom"), reader.GetString("unite"), reader.GetInt32("stock"), reader.GetInt32("seuil_min"));
-                        materiaux.Add(m);
+                        materiel.Add(m);
                     }
                 }
             }

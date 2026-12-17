@@ -8,13 +8,13 @@ namespace ChallengeSemaineC_
     {
         private int quantite;
         private Jouet jouet;
-        private Materiel materiau;
+        private Materiel materiel;
 
-        public Composer(int quantite, Jouet jouet, Materiel materiau)
+        public Composer(int quantite, Jouet jouet, Materiel materiel)
         {
             this.quantite = quantite;
             this.jouet = jouet;
-            this.materiau = materiau;
+            this.materiel = materiel;
         }
 
         public int RecupererQuantiteRequise()
@@ -27,7 +27,7 @@ namespace ChallengeSemaineC_
         }
         public Materiel RecupererMateriau()
         {
-            return materiau;
+            return materiel;
         }
     }
 }

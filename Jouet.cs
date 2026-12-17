@@ -15,9 +15,9 @@ namespace ChallengeSemaineC_
         private int ageMin;
         private int ageMax;
         private Categorie categorie;
-        private Materiel materiau;
+        private Tranche_age trancheAge;
 
-        public Jouet(int id, string nom, string description, string image, int ageMin, int ageMax, Categorie categorie, Materiel materiau)
+        public Jouet(int id, string nom, string description, string image, int ageMin, int ageMax, Categorie categorie, Tranche_age trancheAge)
         {
             this.id = id;
             this.nom = nom;
@@ -26,7 +26,7 @@ namespace ChallengeSemaineC_
             this.ageMin = ageMin;
             this.ageMax = ageMax;
             this.categorie = categorie;
-            this.materiau = materiau;
+            this.trancheAge = trancheAge;
         }
         public Jouet(int id)
         {
@@ -34,7 +34,7 @@ namespace ChallengeSemaineC_
             {
                 cnx.Open();
 
-                string sql = "SELECT id, nom, description, image, ageMin, ageMax, categorie, materiau FROM jouet ORDER BY nom";
+                string sql = "SELECT id, nom, description, image, ageMin, ageMax, categorie, trancheAge FROM jouet ORDER BY nom";
 
                 using (MySqlCommand cmd = new MySqlCommand(sql, cnx))
                 using (MySqlDataReader reader = cmd.ExecuteReader())
@@ -42,7 +42,7 @@ namespace ChallengeSemaineC_
                     // Read() passe à la ligne suivante, et renvoie false quand il n'y en a plus.
                     while (reader.Read())
                     {
-                        Jouet j = new Jouet(reader.GetInt32("id"), reader.GetString("nom"), reader.GetString("description"), reader.GetString("image"), reader.GetInt32("ageMin"), reader.GetInt32("ageMax"), reader.GetCategorie("categorie"), reader.GetMateriau("materiau"));
+                        Jouet j = new Jouet(reader.GetInt32("id"), reader.GetString("nom"), reader.GetString("description"), reader.GetString("image"), reader.GetInt32("ageMin"), reader.GetInt32("ageMax"), reader.GetCategorie("categorie"), reader.GetTrancheAge("trancheAge"));
                         jouets.Add(j);
                     }
                 }
@@ -82,19 +82,9 @@ namespace ChallengeSemaineC_
         {
             return categorie;
         }
-        public Materiel RecupererMateriau()
+        public Tranche_age RecupererTrancheAge()
         {
-            return materiau;
-        }
-
-
-        public bool EstFabricable()
-        {
-            if (composition.RecupererQuantiteRequise() <= materiau.RecupererQuantiteStock())
-            {
-                return true;
-            }
-            return false;
+            return trancheAge;
         }
     }
 }

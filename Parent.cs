@@ -17,8 +17,10 @@ namespace ChallengeSemaineC_
         private string code_postal;
         private string ville;
         private string pays;
+        private string token_reset;
+        private DateTime token_expiration;
 
-        public Parent(int id, string nom, string prenom, string email, string mot_de_passe, string telephone, string adresse_livraison, string complement_adresse, string code_postal, string ville, string pays)
+        public Parent(int id, string nom, string prenom, string email, string mot_de_passe, string telephone, string adresse_livraison, string complement_adresse, string code_postal, string ville, string pays, string token_reset, DateTime token_expiration)
         {
             this.id = id;
             this.nom = nom;
@@ -31,6 +33,8 @@ namespace ChallengeSemaineC_
             this.code_postal = code_postal;
             this.ville = ville;
             this.pays = pays;
+            this.token_reset = token_reset;
+            this.token_expiration = token_expiration;
         }
 
         public int RecupererId()
@@ -86,6 +90,16 @@ namespace ChallengeSemaineC_
         public string RecupererPays()
         {
             return pays;
+        }
+
+        public string RecupererTokenReset()
+        {
+            return token_reset;
+        }
+
+        public DateTime RecupererTokenExpiration()
+        {
+            return token_expiration;
         }
     }
 }

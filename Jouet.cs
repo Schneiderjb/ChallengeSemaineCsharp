@@ -15,9 +15,9 @@ namespace ChallengeSemaineC_
         private int ageMin;
         private int ageMax;
         private Categorie categorie;
-        private Tranche_age trancheAge;
+        private Tranche_age tranche_age;
 
-        public Jouet(int id, string nom, string description, string image, int ageMin, int ageMax, Categorie categorie, Tranche_age trancheAge)
+        public Jouet(int id, string nom, string description, string image, int ageMin, int ageMax, Categorie categorie, Tranche_age tranche_age)
         {
             this.id = id;
             this.nom = nom;
@@ -26,7 +26,7 @@ namespace ChallengeSemaineC_
             this.ageMin = ageMin;
             this.ageMax = ageMax;
             this.categorie = categorie;
-            this.trancheAge = trancheAge;
+            this.tranche_age = tranche_age;
         }        
 
         public int RecupererId()
@@ -64,7 +64,7 @@ namespace ChallengeSemaineC_
         }
         public Tranche_age RecupererTrancheAge()
         {
-            return trancheAge;
+            return tranche_age;
         }
     }
 }
